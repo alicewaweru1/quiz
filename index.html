@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .soft-glow {
+        box-shadow: 0 25px 80px rgba(14, 30, 37, 0.14);
+      }
+      .choice-button {
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+      .choice-button:hover {
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-12 lg:px-8">
+      <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-soft-glow backdrop-blur-xl">
+        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-sky-500/20 to-transparent"></div>
+        <div class="relative z-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-slate-800/70 px-4 py-2 text-sm text-slate-200 ring-1 ring-slate-700/90">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              Quiz Game
+            </div>
+            <div class="space-y-4">
+              <h1 class="text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl">
+                Ready for a calm quiz challenge?
+              </h1>
+              <p class="max-w-xl text-lg leading-8 text-slate-300">
+                Tap through questions, track your progress, and enjoy a clean, aesthetic game interface built with Tailwind CSS.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-4">
+              <button id="startButton" class="rounded-full bg-sky-500 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-sky-400">
+                Start Quiz
+              </button>
+              <button id="resetButton" class="rounded-full border border-slate-700/90 bg-slate-900/80 px-6 py-3 text-base font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white">
+                Reset
+              </button>
+            </div>
+          </div>
+          <div class="grid gap-4 rounded-[2rem] bg-slate-950/80 p-6 ring-1 ring-white/10">
+            <div class="rounded-3xl bg-slate-900/80 p-4">
+              <p class="text-sm uppercase tracking-[0.3em] text-slate-400">Progress</p>
+              <div class="mt-4 bg-slate-800/80 p-4 rounded-3xl">
+                <div class="flex items-center justify-between text-sm text-slate-300">
+                  <span>Question</span>
+                  <span id="progressLabel">0 / 5</span>
+                </div>
+                <div class="mt-3 h-3 overflow-hidden rounded-full bg-slate-800">
+                  <div id="progressBar" class="h-full rounded-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-3xl bg-slate-900/80 p-4">
+              <p class="text-sm uppercase tracking-[0.3em] text-slate-400">Score</p>
+              <p id="scoreLabel" class="mt-4 text-4xl font-semibold text-slate-50">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mt-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+        <div class="rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-soft-glow">
+          <div class="mb-6 flex items-center justify-between text-slate-300">
+            <div>
+              <p class="text-sm uppercase tracking-[0.3em] text-slate-400">Quiz Board</p>
+              <h2 class="mt-2 text-2xl font-semibold text-slate-50">Question</h2>
+            </div>
+            <span id="statusBadge" class="rounded-full bg-slate-800 px-4 py-2 text-sm text-slate-200">Waiting</span>
+          </div>
+          <div class="space-y-6">
+            <p id="questionText" class="min-h-[120px] text-xl leading-8 text-slate-100">
+              Press Start to begin the quiz.
+            </p>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <button class="choice-button rounded-3xl border border-white/10 bg-slate-950/90 px-5 py-4 text-left text-base text-slate-100 transition hover:border-sky-400 hover:bg-slate-900" data-choice="A">
+                <span class="block font-semibold">A</span>
+                <span id="choiceA" class="mt-2 block text-slate-300">-</span>
+              </button>
+              <button class="choice-button rounded-3xl border border-white/10 bg-slate-950/90 px-5 py-4 text-left text-base text-slate-100 transition hover:border-sky-400 hover:bg-slate-900" data-choice="B">
+                <span class="block font-semibold">B</span>
+                <span id="choiceB" class="mt-2 block text-slate-300">-</span>
+              </button>
+              <button class="choice-button rounded-3xl border border-white/10 bg-slate-950/90 px-5 py-4 text-left text-base text-slate-100 transition hover:border-sky-400 hover:bg-slate-900" data-choice="C">
+                <span class="block font-semibold">C</span>
+                <span id="choiceC" class="mt-2 block text-slate-300">-</span>
+              </button>
+              <button class="choice-button rounded-3xl border border-white/10 bg-slate-950/90 px-5 py-4 text-left text-base text-slate-100 transition hover:border-sky-400 hover:bg-slate-900" data-choice="D">
+                <span class="block font-semibold">D</span>
+                <span id="choiceD" class="mt-2 block text-slate-300">-</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-soft-glow">
+          <p class="text-sm uppercase tracking-[0.3em] text-slate-400">Feedback</p>
+          <div class="mt-6 rounded-3xl bg-slate-950/90 p-6">
+            <p id="feedbackText" class="text-lg leading-8 text-slate-300">
+              A calm quiz interface that feels like a game. Start the quiz and choose the correct answer for each question.
+            </p>
+          </div>
+          <div class="mt-8 grid gap-4">
+            <div class="rounded-3xl bg-slate-900/90 p-4 text-slate-300">
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Quick Tips</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-400">
+                <li>● Use the buttons to answer.</li>
+                <li>● Score updates instantly.</li>
+                <li>● Finish all questions for the final result.</li>
+              </ul>
+            </div>
+            <div class="rounded-3xl bg-slate-900/90 p-4 text-slate-300">
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Finish</p>
+              <p class="mt-3 text-sm leading-6 text-slate-400">
+                When the last question is answered, the feedback panel will show your final performance.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          text: "Which planet is known as the Red Planet?",
+          choices: { A: "Venus", B: "Mars", C: "Jupiter", D: "Saturn" },
+          correct: "B",
+        },
+        {
+          text: "What is 7 x 8?",
+          choices: { A: "54", B: "56", C: "58", D: "64" },
+          correct: "B",
+        },
+        {
+          text: "Who was the first President of the United States?",
+          choices: { A: "George Washington", B: "Thomas Jefferson", C: "Abraham Lincoln", D: "John Adams" },
+          correct: "A",
+        },
+        {
+          text: "What is the capital city of France?",
+          choices: { A: "Berlin", B: "Madrid", C: "Paris", D: "Rome" },
+          correct: "C",
+        },
+        {
+          text: "What is the square root of 81?",
+          choices: { A: "7", B: "8", C: "9", D: "10" },
+          correct: "C",
+        },
+      ];
+
+      let currentIndex = 0;
+      let score = 0;
+      let quizStarted = false;
+
+      const startButton = document.getElementById("startButton");
+      const resetButton = document.getElementById("resetButton");
+      const questionText = document.getElementById("questionText");
+      const progressLabel = document.getElementById("progressLabel");
+      const progressBar = document.getElementById("progressBar");
+      const scoreLabel = document.getElementById("scoreLabel");
+      const statusBadge = document.getElementById("statusBadge");
+      const feedbackText = document.getElementById("feedbackText");
+      const choiceElements = {
+        A: document.getElementById("choiceA"),
+        B: document.getElementById("choiceB"),
+        C: document.getElementById("choiceC"),
+        D: document.getElementById("choiceD"),
+      };
+      const buttons = document.querySelectorAll("button[data-choice]");
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+
+      function updateProgress() {
+        progressLabel.textContent = `${currentIndex + 1} / ${questions.length}`;
+        progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      }
+
+      function displayQuestion() {
+        const current = questions[currentIndex];
+        questionText.textContent = current.text;
+        for (const key of ["A", "B", "C", "D"]) {
+          choiceElements[key].textContent = current.choices[key];
+        }
+        statusBadge.textContent = quizStarted ? "Live" : "Waiting";
+      }
+
+      function showFeedback(message, correct = null) {
+        feedbackText.textContent = correct === null ? message : `${message} ${correct ? "Correct!" : "Wrong."}`;
+      }
+
+      function startQuiz() {
+        shuffle(questions);
+        currentIndex = 0;
+        score = 0;
+        quizStarted = true;
+        scoreLabel.textContent = score;
+        updateProgress();
+        displayQuestion();
+        showFeedback("Choose the answer that feels right.");
+      }
+
+      function resetQuiz() {
+        currentIndex = 0;
+        score = 0;
+        quizStarted = false;
+        scoreLabel.textContent = score;
+        progressLabel.textContent = `0 / ${questions.length}`;
+        progressBar.style.width = "0%";
+        questionText.textContent = "Press Start to begin the quiz.";
+        statusBadge.textContent = "Ready";
+        showFeedback("A calm quiz interface that feels like a game.");
+      }
+
+      function handleChoice(choice) {
+        if (!quizStarted) {
+          showFeedback("Press Start before answering.");
+          return;
+        }
+
+        const current = questions[currentIndex];
+        const correct = choice === current.correct;
+        if (correct) score += 1;
+        scoreLabel.textContent = score;
+        showFeedback(correct ? "Great choice!" : `Oops, the right answer was ${current.correct}.`, correct);
+
+        currentIndex += 1;
+        if (currentIndex < questions.length) {
+          updateProgress();
+          setTimeout(() => {
+            displayQuestion();
+            showFeedback("Keep going — you're doing well.");
+          }, 600);
+        } else {
+          quizStarted = false;
+          statusBadge.textContent = "Complete";
+          questionText.textContent = "Quiz complete!";
+          showFeedback(`Final score: ${score} / ${questions.length}. ${score >= 4 ? "Excellent work!" : score >= 3 ? "Good effort!" : "Try again for a better score."}`);
+          progressLabel.textContent = `${questions.length} / ${questions.length}`;
+          progressBar.style.width = "100%";
+        }
+      }
+
+      startButton.addEventListener("click", startQuiz);
+      resetButton.addEventListener("click", resetQuiz);
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => handleChoice(button.dataset.choice));
+      });
+
+      resetQuiz();
+    </script>
+  </body>
+</html>
