@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "category": "General Knowledge",
+      "text": "Which planet is known as the Red Planet?",
+      "choices": {
+        "A": "Venus",
+        "B": "Mars",
+        "C": "Jupiter",
+        "D": "Saturn"
+      },
+      "correct": "B"
+    },
+    {
+      "category": "Math",
+      "text": "What is 7 x 8?",
+      "choices": {
+        "A": "54",
+        "B": "56",
+        "C": "58",
+        "D": "64"
+      },
+      "correct": "B"
+    },
+    {
+      "category": "History",
+      "text": "Who was the first President of the United States?",
+      "choices": {
+        "A": "George Washington",
+        "B": "Thomas Jefferson",
+        "C": "Abraham Lincoln",
+        "D": "John Adams"
+      },
+      "correct": "A"
+    },
+    {
+      "category": "General Knowledge",
+      "text": "What is the capital city of France?",
+      "choices": {
+        "A": "Berlin",
+        "B": "Madrid",
+        "C": "Paris",
+        "D": "Rome"
+      },
+      "correct": "C"
+    },
+    {
+      "category": "Math",
+      "text": "What is the square root of 81?",
+      "choices": {
+        "A": "7",
+        "B": "8",
+        "C": "9",
+        "D": "10"
+      },
+      "correct": "C"
+    }
+  ]
+}
