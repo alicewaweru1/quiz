@@ -93,6 +93,6 @@ def main():
     print(f"Your score: {score} out of {len(questions)}")
     print(get_feedback(score, len(questions)))
 
-
+ 
 if __name__ == "__main__":
     main()
